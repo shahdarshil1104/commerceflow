@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: commerceflow
+      MYSQL_USER: commerceflow
+      MYSQL_PASSWORD: commerceflow
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      DB_URL: jdbc:mysql://mysql:3306/commerceflow?allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: commerceflow
+      DB_PASSWORD: commerceflow
+    ports:
+      - "8080:8080"
+volumes:
+  mysql_data:

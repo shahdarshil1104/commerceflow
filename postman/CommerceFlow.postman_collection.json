@@ -1,0 +1,11 @@
+{
+  "info": {"name": "CommerceFlow API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}],
+  "item": [
+    {"name":"List products","request":{"method":"GET","url":"{{baseUrl}}/api/products"}},
+    {"name":"Create customer","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"name\": \"Darshil Shah\",\n  \"email\": \"darshil@example.com\"\n}"},"url":"{{baseUrl}}/api/customers"}},
+    {"name":"Set inventory","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"quantity\": 20\n}"},"url":"{{baseUrl}}/api/inventory/1"}},
+    {"name":"Create order","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"customerId\": 1,\n  \"items\": [{\"productId\": 1, \"quantity\": 1}, {\"productId\": 2, \"quantity\": 2}]\n}"},"url":"{{baseUrl}}/api/orders"}},
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/actuator/health"}}
+  ]
+}
